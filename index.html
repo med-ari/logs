@@ -1,0 +1,1234 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dominando Logaritmos y Exponenciales: Un Quiz Exhaustivo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']],
+          processEscapes: true
+        },
+        svg: {
+          fontCache: 'global'
+        },
+        chtml: {
+          displayAlign: 'left'
+        }
+      };
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: #4f46e5; --primary-dark: #4338ca; --primary-light: #eef2ff;
+            --secondary-color: #64748b; --success-color: #10b981; --success-light: #ecfdf5;
+            --danger-color: #ef4444; --danger-light: #fef2f2; --warning-color: #f59e0b;
+            --light-bg: #f1f5f9; --border-color: #cbd5e1; --text-color: #1e293b;
+            --white: #ffffff; --progress-color-start: #4f46e5; --progress-color-end: #10b981;
+        }
+        @keyframes moveGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        body {
+            font-family: 'Inter', sans-serif; display: flex; justify-content: center;
+            align-items: flex-start; min-height: 100vh;
+            background: linear-gradient(-45deg, #6d28d9, #4f46e5, #d946ef, #10b981);
+            background-size: 400% 400%; animation: moveGradient 20s ease infinite;
+            margin: 0; padding: 2em 1em;
+        }
+        .main-wrapper { width: 100%; max-width: 900px; position: relative; }
+        .card { background: var(--white); padding: 2.5em; border-radius: 16px; box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15); animation: fadeIn 0.5s ease-out; }
+        .hidden { display: none; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideDownFade { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        #category-selection-screen h2 { font-size: 2em; color: var(--primary-color); text-align: center; margin-top: 0; margin-bottom: 0.5em; }
+        #category-selection-screen .subtitle { text-align: center; color: var(--secondary-color); margin-bottom: 2em; font-size: 1.1em; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+        #category-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5em; margin-bottom: 2.5em; }
+        .category-item { background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; padding: 1.5em; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .category-item:hover:not(.completed) { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(79,70,229,0.1); border-color: var(--primary-color); }
+        .category-item h3 { margin: 0 0 0.5em 0; color: var(--primary-dark); font-size: 1.25em; }
+        .category-item p { margin: 0; color: var(--secondary-color); font-size: 0.95em; line-height: 1.5; }
+        .category-item.completed { border-color: var(--success-color); background-color: var(--success-light); cursor: default; }
+        .category-item.completed:hover { transform: none; box-shadow: none; }
+        .category-item.completed::before { content: '✔'; font-weight: bold; position: absolute; top: 1em; right: 1.2em; color: var(--success-color); font-size: 1.5em; }
+        .category-item .progress-info { margin-top: 1em; font-weight: bold; color: var(--success-color); }
+        #overall-progress-container { margin-top: 2em; text-align: center; border-top: 1px solid var(--border-color); padding-top: 2em;}
+        #overall-progress-container h3 { margin: 0 0 0.5em 0; color: var(--text-color); }
+        #overall-score { font-size: 1.2em; color: var(--secondary-color); }
+        #show-final-results-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--success-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s; margin-top: 1em; }
+        #show-final-results-btn:hover { background-color: #059669; }
+
+        /* --- New Summary Card Styles --- */
+        #summary-container h2 { font-size: 1.8em; margin-top: 0; margin-bottom: 0.2em; color: var(--primary-color); }
+        #summary-container .subtitle { color: var(--secondary-color); margin-top: 0; margin-bottom: 2em; }
+        .summary-section { margin-bottom: 2.5em; }
+        .summary-section h3 { font-size: 1.2em; font-weight: 700; color: var(--text-color); margin-bottom: 1em; padding-bottom: 0.5em; border-bottom: 2px solid var(--primary-light); display: flex; align-items: center; gap: 0.75em; }
+        .summary-key-concepts { line-height: 1.7; color: #374151; }
+        .summary-key-concepts p, .summary-key-concepts ul, .summary-key-concepts ol { margin-bottom: 1em; }
+        .summary-key-concepts ul, .summary-key-concepts ol { padding-left: 20px; }
+        .summary-key-concepts strong { color: var(--primary-dark); }
+        .summary-key-concepts mjx-container[display="true"] { background-color: rgba(79, 70, 229, 0.05); padding: 1em; border-radius: 8px; margin: 1em 0; }
+        .summary-tips-list { list-style: none; padding: 0; }
+        .summary-tips-list li { display: flex; align-items: flex-start; gap: 1em; margin-bottom: 1em; background-color: var(--primary-light); padding: 1em; border-radius: 8px; }
+        .summary-tips-list li::before { content: '💡'; font-size: 1.2em; line-height: 1.5; }
+        #summary-continue-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--primary-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.2s; display: block; width: 100%; }
+        #summary-continue-btn:hover { background-color: var(--primary-dark); transform: scale(1.02); }
+
+        /* --- Main Quiz & Final Screen Styles --- */
+        #quiz-header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5em; }
+        #problem-header { color: var(--text-color); font-weight: 600; font-size: 1.1em; }
+        #score-counter { color: var(--success-color); font-weight: 600; font-size: 1em; background-color: var(--success-light); padding: 5px 10px; border-radius: 8px; }
+        #progress-container { width: 100%; background-color: #e2e8f0; border-radius: 10px; margin-bottom: 1.5em; height: 12px; overflow: hidden; }
+        #progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, var(--progress-color-start), var(--progress-color-end)); border-radius: 10px; transition: width 0.6s cubic-bezier(0.4, 0.0, 0.2, 1); }
+        #question-container { font-size: 1.15em; line-height: 1.7; margin: 1em 0; color: var(--text-color); text-align: justify; }
+        #question-container table { width: 100%; border-collapse: collapse; margin: 1em 0; }
+        #question-container th, #question-container td { border: 1px solid var(--border-color); padding: 12px; text-align: center; }
+        #question-container th { background-color: var(--light-bg); font-weight: 600; }
+        #graph-container, .option-graph-canvas-container { width: 100%; max-width: 450px; margin: 1.5em auto; border-radius: 8px; overflow: hidden; }
+        #graph-container svg, .option-graph-canvas-container svg {max-width: 100%; height: auto; display: block; margin: 0 auto; background: white; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color);}
+        #options-container { margin-top: 1.5em; display: flex; flex-direction: column; gap: 0.75em; }
+        .option-button { display: flex; align-items: center; gap: 1em; width: 100%; padding: 14px 18px; font-size: 1.05em; text-align: left; background-color: var(--white); border: 2px solid var(--border-color); border-radius: 12px; cursor: pointer; transition: all 0.2s ease-in-out; }
+        .option-button:hover:not(.disabled) { border-color: var(--primary-color); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .option-button .label { font-weight: bold; color: var(--primary-color); }
+        .option-button .value { flex-grow: 1; }
+        .option-button.correct { border-color: var(--success-color); background-color: var(--success-light); }
+        .option-button.correct .label { color: var(--success-color); }
+        .option-button.incorrect { border-color: var(--danger-color); background-color: var(--danger-light); }
+        .option-button.incorrect .label { color: var(--danger-color); }
+        .option-button.disabled { cursor: not-allowed; }
+        .options-grid-with-graphs { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+        .option-block-graph { padding: 1em; border: 2px solid var(--border-color); border-radius: 12px; cursor: pointer; transition: all 0.2s ease-in-out; background-color: var(--white); }
+        .option-block-graph:hover:not(.disabled) { border-color: var(--primary-color); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .option-block-graph.correct { border-color: var(--success-color)!important; background-color: var(--success-light); }
+        .option-block-graph.incorrect { border-color: var(--danger-color)!important; background-color: var(--danger-light); }
+        .option-block-graph .label { font-size: 1.2em; font-weight: bold; margin-bottom: 0.5em; color: var(--primary-color); }
+        #feedback-container { margin-top: 1.5em; padding: 1.2em; border-radius: 12px; display: none; animation: slideDownFade 0.4s ease-out; line-height: 1.7; text-align: justify; }
+        #feedback-container.correct { background-color: var(--success-light); border-left: 5px solid var(--success-color); }
+        #feedback-container.incorrect { background-color: var(--danger-light); border-left: 5px solid var(--danger-color); }
+        #feedback-title { display: flex; align-items: center; font-size: 1.2em; font-weight: 700; margin-bottom: 0.5em; }
+        #feedback-title svg { width: 24px; height: 24px; margin-right: 8px; }
+        #feedback-container.correct #feedback-title { color: var(--success-color); }
+        #feedback-container.incorrect #feedback-title { color: var(--danger-color); }
+        #navigation-container { display: flex; justify-content: flex-end; margin-top: 2em; }
+        #next-button, .nav-btn { padding: 12px 30px; font-size: 1em; font-weight: bold; color: var(--white); background-color: var(--primary-color); border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s; }
+        #next-button { visibility: hidden; opacity: 0; }
+        #next-button.visible { visibility: visible; opacity: 1; }
+        #next-button:hover, .nav-btn:hover { background-color: var(--primary-dark); }
+        #final-screen { text-align: center; animation: fadeIn 0.5s ease-out; }
+        #final-screen h2 { font-size: 2.2em; color: var(--primary-color); font-weight: 700; }
+        #final-screen p { font-size: 1.2em; }
+        .highlight { color: var(--primary-color); font-weight: 700; }
+        @media (max-width: 680px) { .options-grid-with-graphs { grid-template-columns: 1fr; } #category-list { grid-template-columns: 1fr; }}
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <div id="category-selection-screen" class="card">
+            <h2>Dominando Logaritmos y Exponenciales: Un Quiz Exhaustivo</h2>
+            <p class="subtitle">Selecciona un tema para comenzar. Cada sección se enfoca en una habilidad clave. ¡Completa todas las secciones para demostrar tu maestría!</p>
+            <ul id="category-list"></ul>
+            <div id="overall-progress-container" class="hidden">
+                <h3>Progreso General</h3>
+                <p id="overall-score"></p>
+                <button id="show-final-results-btn" class="nav-btn hidden">Ver Resumen Final</button>
+            </div>
+        </div>
+
+        <div id="quiz-wrapper" class="hidden">
+            <div id="summary-container" class="card hidden">
+                <h2 id="summary-title"></h2>
+                <p class="subtitle">Prepárate para la siguiente sección.</p>
+
+                <div class="summary-section">
+                    <h3>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-book-open" style="color: var(--primary-dark);"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                      Conceptos Clave y Fórmulas
+                    </h3>
+                    <div id="summary-key-concepts" class="summary-key-concepts"></div>
+                </div>
+                
+                <div class="summary-section">
+                    <h3>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-zap" style="color: var(--warning-color);"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                      Consejos para esta Sección
+                    </h3>
+                    <ul id="summary-tips-list" class="summary-tips-list"></ul>
+                </div>
+                
+                <button id="summary-continue-btn">Comenzar Problemas</button>
+            </div>
+
+            <div id="quiz-container" class="hidden card">
+                <div id="progress-container"><div id="progress-bar"></div></div>
+                <div id="quiz-header-bar">
+                    <div id="problem-header"></div>
+                    <div id="score-counter"></div>
+                </div>
+                <div id="question-container"></div>
+                <div id="graph-container"></div>
+                <div id="options-container"></div>
+                <div id="feedback-container"></div>
+                <div id="navigation-container"><button id="next-button">Siguiente →</button></div>
+            </div>
+
+            <div id="final-screen" class="hidden card">
+                <h2 id="final-title"></h2>
+                <p id="final-message"></p>
+                <p id="final-score" style="font-size: 2.5em; font-weight: bold; margin: 0.5em 0;"></p>
+                <p id="final-percentage" style="font-size: 1.5em;"></p>
+                <button id="back-to-menu-btn" class="nav-btn">Volver al Menú</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function renderMath() {
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        setTimeout(() => window.MathJax.typesetPromise(), 0);
+      }
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        const icons = {
+            check: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>`,
+            x: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`
+        };
+        const summaries = {
+  "ai-cat-1754591513092-0": {
+    "title": "Fundamentos y Propiedades de Logaritmos",
+    "key_concepts_html": "<p>Esta sección se centra en la definición de logaritmo y en la aplicación de sus propiedades fundamentales para simplificar expresiones y realizar cálculos. Es crucial dominar estas bases antes de abordar problemas más complejos.</p><strong>Definición de Logaritmo:</strong><ul><li>Un logaritmo es el exponente al que se debe elevar una base para obtener un número dado.</li><li>\\[\\log_b x = y \\iff b^y = x\\]</li></ul><strong>Propiedades Clave:</strong><ul><li><strong>Identidad:</strong> \\(\\log_b b = 1\\)</li><li><strong>Logaritmo de 1:</strong> \\(\\log_b 1 = 0\\)</li><li><strong>Producto:</strong> \\(\\log_b (MN) = \\log_b M + \\log_b N\\)</li><li><strong>Cociente:</strong> \\(\\log_b (M/N) = \\log_b M - \\log_b N\\)</li><li><strong>Potencia:</strong> \\(\\log_b (M^k) = k \\cdot \\log_b M\\)</li><li><strong>Cambio de Base:</strong> \\(\\log_a b = \\frac{\\log_c b}{\\log_c a}\\)</li></ul><p>Recuerda que la base del logaritmo debe ser un número positivo y distinto de 1, y el argumento (el número al que se aplica el logaritmo) debe ser positivo.</p>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1754591513092-1": {
+    "title": "Ecuaciones Exponenciales y Logarítmicas Básicas",
+    "key_concepts_html": "<p>En esta sección, practicarás la resolución de ecuaciones donde la incógnita se encuentra en el exponente o dentro de un logaritmo. La clave es saber cómo convertir entre la forma exponencial y logarítmica, y aplicar las propiedades de los logaritmos.</p><strong>Principios de Resolución:</strong><ul><li><strong>Conversión:</strong> Las ecuaciones exponenciales \\(b^x = y\\) pueden resolverse usando logaritmos, \\(x = \\log_b y\\). De igual forma, \\(\\log_b x = y\\) se resuelve como \\(x = b^y\\).</li><li><strong>Bases Comunes:</strong> Intenta igualar las bases en ecuaciones exponenciales para poder igualar los exponentes.</li><li><strong>Propiedad Unívoca:</strong> Si \\(\\log_b f(x) = \\log_b g(x)\\), entonces \\(f(x) = g(x)\\), siempre y cuando \\(f(x)>0\\) y \\(g(x)>0\\).</li><li><strong>Dominio del Logaritmo:</strong> Recuerda que el argumento de un logaritmo siempre debe ser mayor que cero (\\(x > 0\\) para \\(\\log_b x\\)). Este es un paso crucial para validar tus soluciones.</li><li><strong>Inecuaciones Logarítmicas:</strong> Para \\(\\log_b x < \\log_b y\\): si \\(b > 1\\), entonces \\(x < y\\); si \\(0 < b < 1\\), entonces \\(x > y\\). Siempre considera el dominio de los logaritmos.</li></ul>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1754591513092-2": {
+    "title": "Ecuaciones Exponenciales y Logarítmicas Avanzadas",
+    "key_concepts_html": "<p>Esta categoría presenta desafíos más complejos que requieren una combinación de propiedades logarítmicas, transformaciones algebraicas y, en ocasiones, la resolución de ecuaciones de segundo grado mediante sustitución. Presta atención a la manipulación de expresiones y a la identificación de patrones.</p><strong>Estrategias Avanzadas:</strong><ul><li><strong>Forma Cuadrática:</strong> Muchas ecuaciones exponenciales pueden transformarse en una ecuación cuadrática haciendo una sustitución como \\(y = b^x\\). La forma general es \\(a(b^x)^2 + c(b^x) + d = 0\\).</li><li><strong>Sistemas de Ecuaciones Logarítmicas:</strong> Algunas veces necesitarás resolver múltiples ecuaciones logarítmicas para encontrar el valor de variables o expresiones combinadas. Aplica las propiedades de forma consistente.</li><li><strong>Simplificación de Expresiones Complejas:</strong> Utiliza todas las propiedades de logaritmos y exponentes para reducir expresiones a su forma más simple antes de intentar resolver.</li><li><strong>Inversión de Propiedades:</strong> A veces, el cambio de base o la propiedad de potencias pueden usarse en sentido inverso para simplificar.</li></ul><p>Recuerda verificar las soluciones en el dominio original de la ecuación logarítmica para evitar raíces extrañas.</p>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  },
+  "ai-cat-1754591513092-3": {
+    "title": "Modelos y Aplicaciones",
+    "key_concepts_html": "<p>Esta sección evalúa tu capacidad para aplicar los conceptos de logaritmos y exponenciales en situaciones prácticas y problemas contextualizados. Esto incluye desde el manejo de notación científica hasta el uso de fórmulas que incorporan funciones logarítmicas para describir fenómenos del mundo real.</p><strong>Conceptos Clave:</strong><ul><li><strong>Notación Científica:</strong> La expresión de números muy grandes o muy pequeños como un producto de un número entre 1 y 10 y una potencia de 10 (\\(a \\cdot 10^n\\)). Los logaritmos son fundamentales para trabajar con órdenes de magnitud.</li><li><strong>Fórmulas de Aplicación:</strong> Familiarízate con cómo se usan los logaritmos en campos como la acústica (decibelios), química (pH), sismología (escala de Richter), o finanzas.</li><li><strong>Análisis de Proporcionalidad:</strong> Algunos problemas pueden involucrar relaciones de proporcionalidad directa o inversa, o relaciones que crecen exponencialmente (por ejemplo, volumen respecto a la arista). La identificación de estas relaciones es clave para formular el modelo matemático.</li><li><strong>Interpretación de Datos:</strong> A menudo, se te pedirá que interpretes los resultados de tus cálculos en el contexto del problema original.</li></ul><p>La clave aquí es traducir el lenguaje del problema a una expresión matemática y aplicar tus conocimientos de logaritmos y exponenciales para encontrar la solución.</p>",
+    "tips": [
+      "Presta atención a los detalles en los enunciados y diagramas.",
+      "Recuerda revisar las fórmulas y conceptos clave relacionados antes de empezar.",
+      "Usa la explicación para entender tus errores y reforzar tu aprendizaje.",
+      "¡Mucha suerte en esta sección!"
+    ]
+  }
+};
+        const allProblemsData = [
+  {
+    "correct": 1,
+    "explanation": "<ol><li>Para resolver \n\\( \\log_{49} 343 \\), podemos plantear la ecuación en su forma exponencial: \n\\( 49^x = 343 \\).</li><li>Expresamos ambas bases como potencias del mismo número, que en este caso es 7: \n\\( (7^2)^x = 7^3 \\).</li><li>Simplificamos la expresión: \n\\( 7^{2x} = 7^3 \\).</li><li>Dado que las bases son iguales, los exponentes deben ser iguales: \n\\( 2x = 3 \\).</li><li>Despejamos \n\\( x \\): \n\\( x = \\frac{3}{2} \\) o \n\\( x = 1,5 \\).</li></ol>",
+    "options": [
+      {
+        "text": "2"
+      },
+      {
+        "text": "1,5"
+      },
+      {
+        "text": "\\( \\frac{2}{3} \\)"
+      },
+      {
+        "text": "1"
+      }
+    ],
+    "sourceFileName": "user_image.png",
+    "text": "16) \n\\( \\log_{49} 343 = \\)",
+    "originalQuestionNumber": "16",
+    "internalId": "q-1754591073362-0.11700245717892044",
+    "id": "q-ai-cat-1754591513092-0-0"
+  },
+  {
+    "correct": 1,
+    "explanation": "<ol><li>Primero, calculamos \\(\\\\log_3 9\\). Sea \\(x = \\\\log_3 9\\). Entonces, por definición de logaritmo, \\(3^x = 9\\). Como \\(9 = 3^2\\), tenemos \\(3^x = 3^2\\), lo que implica que \\(x = 2\\).</li><li>Segundo, calculamos \\(\\\\log_8 2\\). Sea \\(y = \\\\log_8 2\\). Entonces, \\(8^y = 2\\). Como \\(8 = 2^3\\), podemos escribir \\((2^3)^y = 2\\), que se simplifica a \\(2^{3y} = 2^1\\). Esto significa que \\(3y = 1\\), por lo tanto, \\(y = \\frac{1}{3}\\).</li><li>Finalmente, multiplicamos los valores obtenidos: \\(\\\\log_3 9 \\cdot \\\\log_8 2 = 2 \\cdot \\frac{1}{3} = \\frac{2}{3}\\).</li></ol>",
+    "options": [
+      {
+        "text": "6"
+      },
+      {
+        "text": "\\(\\frac{2}{3}\\)"
+      },
+      {
+        "text": "\\(\\log_{11} 18\\)"
+      },
+      {
+        "text": "\\(\\log_{24} 18\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page_1.png",
+    "text": "(Pregunta 9 modelo DEMRE invierno admisión 2024) ¿Cuál es el valor de \\(\\log_3 9 \\cdot \\\\log_8 2\\)?",
+    "originalQuestionNumber": "22",
+    "internalId": "q-1754591073874-0.9347028243638711",
+    "id": "q-ai-cat-1754591513092-0-1"
+  },
+  {
+    "correct": 1,
+    "explanation": "<ol><li>Para simplificar la expresión \\(\\frac{\\log_4 4}{\\log_4 8}\\), primero evaluamos el numerador: \\(\\log_4 4 = 1\\) porque \\(4^1 = 4\\).</li><li>Luego, evaluamos el denominador: \\(\\log_4 8\\). Sea \\(y = \\log_4 8\\), entonces \\(4^y = 8\\). Podemos reescribir ambas bases en términos de \\(2\\): \\((2^2)^y = 2^3\\), lo que simplifica a \\(2^{2y} = 2^3\\).</li><li>Igualando los exponentes, obtenemos \\(2y = 3\\), por lo tanto, \\(y = \\frac{3}{2}\\).</li><li>Sustituyendo estos valores en la expresión original, tenemos \\(\\frac{1}{\\frac{3}{2}}\\).</li><li>Para dividir por una fracción, multiplicamos por su recíproco: \\(1 \\cdot \\frac{2}{3} = \\frac{2}{3}\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(\\frac{4}{3}\\)"
+      },
+      {
+        "text": "\\(\\frac{2}{3}\\)"
+      },
+      {
+        "text": "\\(\\frac{1}{2}\\)"
+      },
+      {
+        "text": "\\(-\\frac{2}{3}\\)"
+      },
+      {
+        "text": "Otro valor"
+      }
+    ],
+    "sourceFileName": "image.png",
+    "text": "La expresión \\(\\frac{\\log_4 4}{\\log_4 8}\\) se puede reducir a:",
+    "originalQuestionNumber": "1",
+    "internalId": "q-1754591078808-0.0993374237294008",
+    "id": "q-ai-cat-1754591513092-0-2"
+  },
+  {
+    "correct": 3,
+    "explanation": "<ol><li>Reconocemos que \\(\\log(10) = 1\\).</li><li>Usamos la propiedad del logaritmo \\(\\log(ab) = \\log a + \\log b\\): \\(\\log(10) = \\log(5 \\times 2) = \\log(5) + \\log(2)\\).</li><li>Sustituimos los valores conocidos: \\(1 = A + \\log(2)\\).</li><li>Despejamos \\(\\log(2)\\): \\(\\log(2) = 1 - A\\).</li><li>Expresamos \\(\\log(4)\\) usando \\(\\log(2)\\): \\(\\log(4) = \\log(2^2) = 2 \\log(2)\\).</li><li>Sustituimos la expresión para \\(\\log(2)\\): \\(\\log(4) = 2(1 - A) = 2 - 2A\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(A - 1\\)"
+      },
+      {
+        "text": "\\(1 - A\\)"
+      },
+      {
+        "text": "\\(2A - 2\\)"
+      },
+      {
+        "text": "\\(2 - 2A\\)"
+      },
+      {
+        "text": "No se puede determinar"
+      }
+    ],
+    "sourceFileName": "quiz_page.jpg",
+    "text": "Si \\(A = \\log(5)\\), entonces ¿cuánto vale \\(\\log 4\\) en términos de \\(A\\)?",
+    "originalQuestionNumber": "13",
+    "internalId": "q-1754591090187-0.6120745270224519",
+    "id": "q-ai-cat-1754591513092-0-3"
+  },
+  {
+    "correct": 2,
+    "explanation": "<ol><li>Reescribir \\(\\log 25\\) en términos de potencias de 10 y 2. \\(\\log 25 = \\log\\left(\\frac{100}{4}\\right)\\).</li><li>Aplicar la propiedad del logaritmo de un cociente: \\(\\log\\left(\\frac{100}{4}\\right) = \\log 100 - \\log 4\\).</li><li>Calcular \\(\\log 100 = 2\\) (asumiendo logaritmo base 10).</li><li>Reescribir \\(\\log 4\\) como \\(\\log(2^2)\\).</li><li>Aplicar la propiedad del logaritmo de una potencia: \\(\\log(2^2) = 2 \\log 2\\).</li><li>Sustituir el valor dado \\(\\log 2 = a\\).</li><li>Por lo tanto, \\(\\log 25 = 2 - 2\\log 2 = 2 - 2a\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(5a + 5\\)"
+      },
+      {
+        "text": "\\(5 + 25a\\)"
+      },
+      {
+        "text": "\\(2 - 2a\\)"
+      },
+      {
+        "text": "\\(2 + 2a\\)"
+      },
+      {
+        "text": "\\(2a - 2\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page_1.png",
+    "text": "Considerando la igualdad \\(\\log 2 = a\\), entonces la expresión que representa correctamente el valor de \\(\\log 25\\) en términos de \\(a\\) es:",
+    "originalQuestionNumber": "4",
+    "internalId": "q-1754591079552-0.7971792852800691",
+    "id": "q-ai-cat-1754591513092-0-4"
+  },
+  {
+    "correct": 2,
+    "explanation": "<ol><li>Aplicar la propiedad de cambio de base de logaritmos: <span class=\"math-inline\">\\(\\frac{\\log(a)}{\\log(b)} = \\log_b(a)\\)</span>.</li><li>Por lo tanto, <span class=\"math-inline\">\\(\\frac{\\log(2)}{\\log(3)} = \\log_3(2)\\)</span>.</li><li>La expresión original se convierte en <span class=\"math-inline\">\\(\\log_3(2) + 1\\)</span>.</li><li>Expresar el número <span class=\"math-inline\">\\(1\\)</span> como un logaritmo en base <span class=\"math-inline\">\\(3\\)</span>: <span class=\"math-inline\">\\(1 = \\log_3(3)\\)</span>.</li><li>Sustituir y aplicar la propiedad de la suma de logaritmos: <span class=\"math-inline\">\\(\\log_3(2) + \\log_3(3) = \\log_3(2 \\times 3)\\)</span>.</li><li>Esto simplifica a <span class=\"math-inline\">\\(\\log_3(6)\\)</span>.</li></ol>",
+    "options": [
+      {
+        "text": "<span class=\"math-inline\">\\(\\log(2) - \\log(3) + 1\\)</span>"
+      },
+      {
+        "text": "<span class=\"math-inline\">\\(\\log(\\sqrt[3]{2}) + 1\\)</span>"
+      },
+      {
+        "text": "<span class=\"math-inline\">\\(\\log_3(6)\\)</span>"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "<span class=\"math-inline\">\\(\\log_3(5)\\)</span>"
+      }
+    ],
+    "sourceFileName": "image.png",
+    "text": "12) La expresión <span class=\"math-inline\">\\(\\frac{\\log(2)}{\\log(3)} + 1\\)</span> es equivalente a:",
+    "originalQuestionNumber": "12",
+    "internalId": "q-1754591087532-0.6386212508871165",
+    "id": "q-ai-cat-1754591513092-0-5"
+  },
+  {
+    "correct": 1,
+    "explanation": "<ol><li>La expresión a evaluar es \n\\( \\log_6(\\log_a a^{36}) \\).</li><li>Primero, evaluamos el logaritmo interno \n\\( \\log_a a^{36} \\). Usando la propiedad de los logaritmos \n\\( \\log_b(M^p) = p \\log_b(M) \\), obtenemos \n\\( 36 \\log_a a \\).</li><li>Dado que \n\\( \\log_a a = 1 \\) (porque \n\\( a^1 = a \\)), la expresión interna se simplifica a \n\\( 36 \\cdot 1 = 36 \\).</li><li>Ahora, sustituimos este resultado en la expresión original: \n\\( \\log_6(36) \\).</li><li>Para evaluar \n\\( \\log_6(36) \\), nos preguntamos ¿a qué potencia debemos elevar 6 para obtener 36?</li><li>Dado que \n\\( 6^2 = 36 \\), entonces \n\\( \\log_6(36) = 2 \\).</li></ol>",
+    "options": [
+      {
+        "text": "0"
+      },
+      {
+        "text": "2"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "6"
+      },
+      {
+        "text": "Ninguna de las anteriores"
+      }
+    ],
+    "sourceFileName": "user_image.png",
+    "text": "19) Si \n\\( a > 1 \\), entonces \n\\( \\log_6(\\log_a a^{36}) \\) es igual a:",
+    "originalQuestionNumber": "19",
+    "internalId": "q-1754591073362-0.7323538428583718",
+    "id": "q-ai-cat-1754591513092-0-6"
+  },
+  {
+    "correct": 1,
+    "explanation": "<ol><li>Restar 38 a ambos lados de la ecuación: \\(3^x = 53 - 38\\).</li><li>Esto da como resultado \\(3^x = 15\\).</li><li>Para despejar x, se aplica el logaritmo en base 3 a ambos lados de la ecuación.</li><li>Utilizando la propiedad de los logaritmos \\(log_b(b^y) = y\\), se obtiene \\(x = log_3 15\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(\\log_3 38\\)"
+      },
+      {
+        "text": "\\(\\log_3 15\\)"
+      },
+      {
+        "text": "\\(\\log_{15} 3\\)"
+      },
+      {
+        "text": "\\(\\log_{38} 3\\)"
+      },
+      {
+        "text": "\\(\\log_3 53\\)"
+      }
+    ],
+    "sourceFileName": "source_document.png",
+    "text": "La solución a la ecuación \\(3^x + 38 = 53\\) está dada por:",
+    "originalQuestionNumber": "23",
+    "internalId": "q-1754591077052-0.610392877625442",
+    "id": "q-ai-cat-1754591513092-1-0"
+  },
+  {
+    "correct": 1,
+    "explanation": "<ol><li>La igualdad dada es \n\\( 2^x + 2^x + 2^x = 96 \\).</li><li>Podemos sumar los términos idénticos en el lado izquierdo: \n\\( 3 \\cdot 2^x = 96 \\).</li><li>Dividimos ambos lados de la ecuación por 3: \n\\( 2^x = \\frac{96}{3} \\).</li><li>Esto nos da \n\\( 2^x = 32 \\).</li><li>Para encontrar \n\\( x \\), expresamos 32 como una potencia de 2: \n\\( 32 = 2^5 \\).</li><li>Por lo tanto, la ecuación se convierte en \n\\( 2^x = 2^5 \\).</li><li>Dado que las bases son iguales, los exponentes deben ser iguales: \n\\( x = 5 \\).</li></ol>",
+    "options": [
+      {
+        "text": "16"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "9"
+      },
+      {
+        "text": "8"
+      },
+      {
+        "text": "-2"
+      }
+    ],
+    "sourceFileName": "user_image.png",
+    "text": "17) En la igualdad \n\\( 2^x + 2^x + 2^x = 96 \\), el valor de \n\\( x \\) es:",
+    "originalQuestionNumber": "17",
+    "internalId": "q-1754591073362-0.07786647757775877",
+    "id": "q-ai-cat-1754591513092-1-1"
+  },
+  {
+    "correct": 4,
+    "explanation": "<ol><li>Comenzamos con la ecuación \\(4^{x-1} = \\frac{1}{2}\\).</li><li>Reescribimos ambos lados de la ecuación con la misma base, que es \\(2\\): \\((2^2)^{x-1} = 2^{-1}\\).</li><li>Simplificamos el lado izquierdo de la ecuación: \\(2^{2(x-1)} = 2^{2x-2}\\).</li><li>Ahora la ecuación es \\(2^{2x-2} = 2^{-1}\\). Al tener la misma base, podemos igualar los exponentes: \\(2x-2 = -1\\).</li><li>Resolvemos para \\(x\\): \\(2x = -1 + 2 \\Rightarrow 2x = 1 \\Rightarrow x = \\frac{1}{2}\\).</li><li>Finalmente, necesitamos calcular \\(\\log_2 x\\). Sustituimos el valor de \\(x\\) encontrado: \\(\\log_2 \\left(\\frac{1}{2}\\right)\\).</li><li>Recordamos que \\(\\frac{1}{2} = 2^{-1}\\). Por lo tanto, \\(\\log_2 \\left(2^{-1}\\right) = -1\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(1\\)"
+      },
+      {
+        "text": "\\(\\frac{3}{4}\\)"
+      },
+      {
+        "text": "\\(\\frac{1}{2}\\)"
+      },
+      {
+        "text": "\\(-\\frac{1}{2}\\)"
+      },
+      {
+        "text": "\\(-1\\)"
+      }
+    ],
+    "sourceFileName": "image.png",
+    "text": "Si \\(4^{x-1} = \\frac{1}{2}\\), entonces \\(\\log_2 x =\\)",
+    "originalQuestionNumber": "2",
+    "internalId": "q-1754591078808-0.9735525223540952",
+    "id": "q-ai-cat-1754591513092-1-2"
+  },
+  {
+    "correct": 4,
+    "explanation": "<ol><li>Aplicar la definición de logaritmo: Si \\(\\log_b(a) = c\\), entonces \\(b^c = a\\).</li><li>En este caso, \\((x^2)^3 = 27\\).</li><li>Simplificar el lado izquierdo: \\(x^{2 \\times 3} = x^6\\).</li><li>Por lo tanto, \\(x^6 = 27\\).</li><li>Expresar 27 como una potencia de 3: \\(27 = 3^3\\).</li><li>Así, \\(x^6 = 3^3\\).</li><li>Para encontrar \\(x\\), tomar la raíz sexta en ambos lados: \\(x = \\sqrt[6]{3^3}\\).</li><li>Simplificar la raíz: \\(x = (3^3)^{1/6} = 3^{3/6} = 3^{1/2} = \\sqrt{3}\\).</li></ol>",
+    "options": [
+      {
+        "text": "27"
+      },
+      {
+        "text": "\\(\\sqrt{27}\\)"
+      },
+      {
+        "text": "\\(\\sqrt{7}\\)"
+      },
+      {
+        "text": "3"
+      },
+      {
+        "text": "\\(\\sqrt{3}\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page_1.png",
+    "text": "¿Cuál de los siguientes números reales satisface la ecuación \\(\\log_{x^2}(27) = 3\\)?",
+    "originalQuestionNumber": "7",
+    "internalId": "q-1754591079503-0.6405116170724687",
+    "id": "q-ai-cat-1754591513092-1-3"
+  },
+  {
+    "correct": 3,
+    "explanation": "<ol><li>Reescribimos la expresión dentro del logaritmo: \\(\\frac{1}{\\sqrt{10}} = \\frac{1}{10^{1/2}} = 10^{-1/2}\\).</li><li>Sustituimos esto en la ecuación: \\(\\log(10^{-1/2}) = x + 3\\).</li><li>Usando la propiedad \\(\\log(b^p) = p \\log b\\) y sabiendo que \\(\\log(10) = 1\\) (asumiendo base 10), tenemos \\(-1/2 \\times \\log(10) = -1/2 \\times 1 = -1/2\\).</li><li>Entonces, \\(-1/2 = x + 3\\).</li><li>Despejamos \\(x\\): \\(x = -1/2 - 3 = -1/2 - 6/2 = -7/2\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(-4\\)"
+      },
+      {
+        "text": "\\(-\\frac{5}{2}\\)"
+      },
+      {
+        "text": "\\(\\frac{5}{2}\\)"
+      },
+      {
+        "text": "\\(-\\frac{7}{2}\\)"
+      },
+      {
+        "text": "\\(\\frac{7}{2}\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page.jpg",
+    "text": "Si \\(\\log\\left(\\frac{1}{\\sqrt{10}}\\right) = x + 3\\), entonces el valor de \\(x\\) es:",
+    "originalQuestionNumber": "14",
+    "internalId": "q-1754591090187-0.010011462384502012",
+    "id": "q-ai-cat-1754591513092-1-4"
+  },
+  {
+    "correct": 0,
+    "explanation": "<ol><li>La ecuación es \n\\( \\log(2^x \\cdot 5^x) = 2 \\).</li><li>Usamos la propiedad de las potencias \n\\( a^m \\cdot b^m = (a \\cdot b)^m \\) para simplificar el argumento del logaritmo: \n\\( \\log((2 \\cdot 5)^x) = 2 \\), lo que resulta en \n\\( \\log(10^x) = 2 \\).</li><li>Por definición de logaritmo (asumiendo base 10, ya que no se especifica), si \n\\( \\log_{10} A = B \\), entonces \n\\( 10^B = A \\). Aplicando esto, tenemos \n\\( 10^2 = 10^x \\).</li><li>Alternativamente, usamos la propiedad de los logaritmos \n\\( \\log_b(M^p) = p \\log_b(M) \\): \n\\( x \\log(10) = 2 \\).</li><li>Sabemos que \n\\( \\log(10) = 1 \\) (logaritmo en base 10 de 10 es 1).</li><li>Sustituimos el valor: \n\\( x \\cdot 1 = 2 \\).</li><li>Por lo tanto, \n\\( x = 2 \\).</li></ol>",
+    "options": [
+      {
+        "text": "2"
+      },
+      {
+        "text": "1"
+      },
+      {
+        "text": "0"
+      },
+      {
+        "text": "5"
+      },
+      {
+        "text": "10"
+      }
+    ],
+    "sourceFileName": "user_image.png",
+    "text": "18) Si \n\\( \\log(2^x \\cdot 5^x) = 2 \\), entonces el valor de \n\\( x \\) debe ser:",
+    "originalQuestionNumber": "18",
+    "internalId": "q-1754591073362-0.7237193057863363",
+    "id": "q-ai-cat-1754591513092-1-5"
+  },
+  {
+    "correct": 2,
+    "explanation": "<ol><li>Para que el logaritmo esté definido, el argumento debe ser estrictamente positivo: <span class=\"math-inline\">\\(6x + 1 > 0\\)</span> lo que implica <span class=\"math-inline\">\\(x > -\\frac{1}{6}\\)</span>.</li><li>Dado que la base del logaritmo (3) es mayor que 1, la desigualdad se mantiene al eliminar los logaritmos: <span class=\"math-inline\">\\(6x + 1 < 7\\)</span>.</li><li>Resolviendo la inecuación: <span class=\"math-inline\">\\(6x < 6\\)</span> lo que lleva a <span class=\"math-inline\">\\(x < 1\\)</span>.</li><li>Combinando ambas condiciones <span class=\"math-inline\">\\(x > -\\frac{1}{6}\\)</span> y <span class=\"math-inline\">\\(x < 1\\)</span>, la solución es el intervalo <span class=\"math-inline\">\\( \\left(-\\frac{1}{6}, 1\\right) \\)</span>.</li><li>La opción C utiliza la notación <span class=\"math-inline\">\\(\\left[-\\frac{1}{6}, 1\\right[\\)</span>.</li></ol>",
+    "options": [
+      {
+        "text": "<span class=\"math-inline\">\\([-\\infty, 1[\\)</span>"
+      },
+      {
+        "text": "<span class=\"math-inline\">\\([0,1[\\)</span>"
+      },
+      {
+        "text": "<span class=\"math-inline\">\\(]-\\frac{1}{6}, 1[\\)</span>"
+      },
+      {
+        "text": "<span class=\"math-inline\">\\([0,1[\\)</span>"
+      },
+      {
+        "text": "Otro intervalo"
+      }
+    ],
+    "sourceFileName": "image.png",
+    "text": "11) La solución de la inecuación <span class=\"math-inline\">\\(\\log_3(6x + 1) < \\log_3(7)\\)</span> es:",
+    "originalQuestionNumber": "11",
+    "internalId": "q-1754591087532-0.48300819662572314",
+    "id": "q-ai-cat-1754591513092-1-6"
+  },
+  {
+    "correct": 3,
+    "explanation": "<ol><li>Reescribir la ecuación: \\(9^x + 45 - 14 \\cdot 3^x = 0\\) como \\((3^2)^x - 14 \\cdot 3^x + 45 = 0\\).</li><li>Aplicar la propiedad de potencias \\((a^b)^c = a^{bc}\\): \\((3^x)^2 - 14 \\cdot 3^x + 45 = 0\\).</li><li>Realizar un cambio de variable: sea \\(u = 3^x\\). La ecuación se convierte en una cuadrática: \\(u^2 - 14u + 45 = 0\\).</li><li>Factorizar la ecuación cuadrática: Buscar dos números que multipliquen 45 y sumen -14. Estos son -5 y -9.</li><li>Así, \\((u - 5)(u - 9) = 0\\).</li><li>Resolver para \\(u\\): \\(u = 5\\) o \\(u = 9\\).</li><li>Sustituir de nuevo \\(u = 3^x\\):<ul><li>Para \\(u = 5\\): \\(3^x = 5\\). Tomar logaritmo en ambos lados: \\(\\log(3^x) = \\log 5\\). Aplicar la propiedad \\(\\log a^b = b \\log a\\): \\(x \\log 3 = \\log 5\\). Despejar \\(x\\): \\(x = \\frac{\\log 5}{\\log 3}\\).</li><li>Para \\(u = 9\\): \\(3^x = 9\\). Expresar 9 como potencia de 3: \\(3^x = 3^2\\). Por lo tanto, \\(x = 2\\).</li></ul></li><li>Las soluciones son \\(x = 2\\) y \\(x = \\frac{\\log 5}{\\log 3}\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(3\\) y \\(\\frac{\\log 5}{\\log 3}\\)"
+      },
+      {
+        "text": "\\(3\\) y \\(\\frac{\\log 3}{\\log 45}\\)"
+      },
+      {
+        "text": "\\(2\\) y \\(1\\)"
+      },
+      {
+        "text": "\\(2\\) y \\(\\frac{\\log 5}{\\log 3}\\)"
+      },
+      {
+        "text": "\\(2\\) y \\(\\frac{\\log 3}{\\log 5}\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page_1.png",
+    "text": "Las soluciones de la ecuación \\(9^x + 45 - 14 \\cdot 3^x = 0\\) están dadas por:",
+    "originalQuestionNumber": "9",
+    "internalId": "q-1754591079503-0.47141053208013706",
+    "id": "q-ai-cat-1754591513092-2-0"
+  },
+  {
+    "correct": 1,
+    "explanation": "<ol><li>La ecuación dada es \\(3 \\cdot 9^x - 28 \\cdot 3^x + 9 = 0\\).</li><li>Observamos que \\(9^x = (3^2)^x = (3^x)^2\\). Esto sugiere una sustitución.</li><li>Sea \\(u = 3^x\\). Sustituimos \\(u\\) en la ecuación: \\(3u^2 - 28u + 9 = 0\\).</li><li>Esta es una ecuación cuadrática que podemos resolver usando factorización. Buscamos dos números que multiplicados den \\(3 \\cdot 9 = 27\\) y sumados den \\(-28\\). Esos números son \\(-1\\) y \\(-27\\).</li><li>Reescribimos el término medio: \\(3u^2 - 27u - u + 9 = 0\\).</li><li>Factorizamos por agrupación: \\(3u(u - 9) - 1(u - 9) = 0\\).</li><li>Factorizamos el término común \\((u - 9)\\): \\((3u - 1)(u - 9) = 0\\).</li><li>Esto nos da dos posibles valores para \\(u\\): \\(3u - 1 = 0 \\Rightarrow 3u = 1 \\Rightarrow u = \\frac{1}{3}\\) o \\(u - 9 = 0 \\Rightarrow u = 9\\).</li><li>Ahora, sustituimos de nuevo \\(u = 3^x\\) para encontrar los valores de \\(x\\):</li><li>Para \\(u = \\frac{1}{3}\\): \\(3^x = \\frac{1}{3} \\Rightarrow 3^x = 3^{-1} \\Rightarrow x = -1\\).</li><li>Para \\(u = 9\\): \\(3^x = 9 \\Rightarrow 3^x = 3^2 \\Rightarrow x = 2\\).</li><li>Por lo tanto, las soluciones de la ecuación son \\(x = -1\\) y \\(x = 2\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(1\\) y \\(2\\)"
+      },
+      {
+        "text": "\\(-1\\) y \\(2\\)"
+      },
+      {
+        "text": "\\(0\\) y \\(1\\)"
+      },
+      {
+        "text": "Solo \\(0\\)"
+      },
+      {
+        "text": "Solo \\(2\\)"
+      }
+    ],
+    "sourceFileName": "image.png",
+    "text": "La(s) solución(es) a la ecuación \\(3 \\cdot 9^x - 28 \\cdot 3^x + 9 = 0\\), es(son):",
+    "originalQuestionNumber": "3",
+    "internalId": "q-1754591078808-0.09305340817349073",
+    "id": "q-ai-cat-1754591513092-2-1"
+  },
+  {
+    "correct": 3,
+    "explanation": "<ol><li>Reescribir \\(\\log 60\\) utilizando la propiedad del logaritmo de un producto: \\(\\log 60 = \\log(6 \\times 10) = \\log 6 + \\log 10\\).</li><li>Sabemos que \\(\\log 10 = 1\\) (asumiendo base 10).</li><li>Sustituir la igualdad dada: \\(\\log 6 + 1 = b^2\\). Despejar \\(\\log 6\\): \\(\\log 6 = b^2 - 1\\).</li><li>Reescribir \\(\\log 36\\) utilizando la propiedad del logaritmo de una potencia: \\(\\log 36 = \\log(6^2) = 2 \\log 6\\).</li><li>Sustituir el valor de \\(\\log 6\\): \\(\\log 36 = 2(b^2 - 1)\\).</li><li>Distribuir: \\(\\log 36 = 2b^2 - 2\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(b^2 - 24\\)"
+      },
+      {
+        "text": "\\(b^2 - 2\\)"
+      },
+      {
+        "text": "\\(\\frac{b^2}{36}\\)"
+      },
+      {
+        "text": "\\(2b^2 - 2\\)"
+      },
+      {
+        "text": "\\(\\frac{b^2}{60}\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page_1.png",
+    "text": "Considerando la igualdad \\(\\log 60 = b^2\\), entonces una expresión que representa el valor de \\(\\log 36\\) es:",
+    "originalQuestionNumber": "5",
+    "internalId": "q-1754591079552-0.5452814952622101",
+    "id": "q-ai-cat-1754591513092-2-2"
+  },
+  {
+    "correct": 1,
+    "explanation": "<ol><li>Simplificar el numerador: \\(\\log 49^2 + \\log 7 \\cdot \\log 3\\).</li><li>Aplicar la propiedad \\(\\log a^b = b \\log a\\): \\(2 \\log 49 + \\log 7 \\cdot \\log 3\\).</li><li>Como \\(49 = 7^2\\), sustituir: \\(2 (2 \\log 7) + \\log 7 \\cdot \\log 3 = 4 \\log 7 + \\log 7 \\cdot \\log 3\\).</li><li>Factorizar \\(\\log 7\\) en el numerador: \\(\\log 7 (4 + \\log 3)\\).</li><li>Simplificar el denominador: \\(\\log 3 \\cdot \\log 5 + \\log 25^2\\).</li><li>Aplicar la propiedad \\(\\log a^b = b \\log a\\): \\(\\log 3 \\cdot \\log 5 + 2 \\log 25\\).</li><li>Como \\(25 = 5^2\\), sustituir: \\(\\log 3 \\cdot \\log 5 + 2 (2 \\log 5) = \\log 3 \\cdot \\log 5 + 4 \\log 5\\).</li><li>Factorizar \\(\\log 5\\) en el denominador: \\(\\log 5 (\\log 3 + 4)\\).</li><li>Reemplazar en la expresión original: \\(\\frac{\\log 7 (4 + \\log 3)}{\\log 5 (4 + \\log 3)}\\).</li><li>Cancelar el término común \\((4 + \\log 3)\\): \\(\\frac{\\log 7}{\\log 5}\\).</li><li>Usar la fórmula de cambio de base \\(\\frac{\\log_c a}{\\log_c b} = \\log_b a\\): \\(\\log_5 7\\).</li></ol>",
+    "options": [
+      {
+        "text": "1"
+      },
+      {
+        "text": "\\(\\log_5 7\\)"
+      },
+      {
+        "text": "\\(\\log 3\\)"
+      },
+      {
+        "text": "\\(\\log 7\\)"
+      },
+      {
+        "text": "\\(\\log 49\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page_1.png",
+    "text": "Al simplificar la expresión \\(\\frac{\\log 49^2 + \\log 7 \\cdot \\log 3}{\\log 3 \\cdot \\log 5 + \\log 25^2}\\) nos queda:",
+    "originalQuestionNumber": "8",
+    "internalId": "q-1754591079503-0.9781331490352349",
+    "id": "q-ai-cat-1754591513092-2-3"
+  },
+  {
+    "correct": 4,
+    "explanation": "<ol><li>De la primera ecuación \\(3 \\log x^2 = 7\\), aplicar la propiedad de potencias de logaritmos: \\(3 \\times 2 \\log x = 7 \\implies 6 \\log x = 7\\). Despejar \\(\\log x\\): \\(\\log x = \\frac{7}{6}\\).</li><li>De la segunda ecuación \\(6 \\log y^3 = 14\\), aplicar la propiedad de potencias de logaritmos: \\(6 \\times 3 \\log y = 14 \\implies 18 \\log y = 14\\). Despejar \\(\\log y\\): \\(\\log y = \\frac{14}{18} = \\frac{7}{9}\\).</li><li>Reescribir la expresión a calcular: \\(\\log \\sqrt[7]{x^5 y^2} = \\log (x^5 y^2)^{\\frac{1}{7}}\\).</li><li>Aplicar la propiedad de potencias de logaritmos: \\(\\frac{1}{7} \\log (x^5 y^2)\\).</li><li>Aplicar la propiedad de productos de logaritmos: \\(\\frac{1}{7} (\\log x^5 + \\log y^2)\\).</li><li>Aplicar nuevamente la propiedad de potencias de logaritmos: \\(\\frac{1}{7} (5 \\log x + 2 \\log y)\\).</li><li>Sustituir los valores de \\(\\log x\\) y \\(\\log y\\): \\(\\frac{1}{7} \\left(5 \\times \\frac{7}{6} + 2 \\times \\frac{7}{9}\\right)\\).</li><li>Simplificar: \\(\\frac{1}{7} \\left(\\frac{35}{6} + \\frac{14}{9}\\right)\\).</li><li>Hallar un denominador común (18) y sumar las fracciones: \\(\\frac{1}{7} \\left(\\frac{105}{18} + \\frac{28}{18}\\right) = \\frac{1}{7} \\left(\\frac{133}{18}\\right)\\).</li><li>Simplificar la expresión: \\(\\frac{19}{18}\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(1\\)"
+      },
+      {
+        "text": "\\(\\frac{2}{7}\\)"
+      },
+      {
+        "text": "\\(\\frac{2}{5}\\)"
+      },
+      {
+        "text": "\\(\\frac{3}{2}\\)"
+      },
+      {
+        "text": "\\(\\frac{19}{18}\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page_1.png",
+    "text": "Dadas las ecuaciones \\(3 \\log x^2 = 7\\) y \\(6 \\log y^3 = 14\\), entonces el valor de la expresión \\(\\log \\sqrt[7]{x^5 y^2}\\) está dado por:",
+    "originalQuestionNumber": "6",
+    "internalId": "q-1754591079552-0.3521558065011642",
+    "id": "q-ai-cat-1754591513092-2-4"
+  },
+  {
+    "correct": 1,
+    "explanation": "<ol><li>Dada la ecuación \\(\\log_m p = 3\\), se puede reescribir en forma exponencial como \\(m^3 = p\\).</li><li>De la expresión anterior, podemos deducir que \\(m = p^{1/3}\\).</li><li>Ahora, sustituimos el valor de \\(m\\) en la expresión que queremos calcular: \\(\\log_p (mp^2)\\).</li><li>Sustituyendo, obtenemos \\(\\log_p (p^{1/3} \\cdot p^2)\\).</li><li>Aplicando la propiedad de multiplicación de potencias con la misma base (\\(a^x \\cdot a^y = a^{x+y}\\)), la expresión se convierte en \\(\\log_p (p^{1/3 + 2})\\).</li><li>Sumando los exponentes: \\(\\log_p (p^{1/3 + 6/3}) = \\log_p (p^{7/3})\\).</li><li>Finalmente, usando la propiedad de los logaritmos \\(\\log_b(b^y) = y\\), el resultado es \\(\\frac{7}{3}\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(\\frac{8}{3}\\)"
+      },
+      {
+        "text": "\\(\\frac{7}{3}\\)"
+      },
+      {
+        "text": "\\(\\frac{2}{3}\\)"
+      },
+      {
+        "text": "\\(\\frac{1}{5}\\)"
+      }
+    ],
+    "sourceFileName": "source_document.png",
+    "text": "(Pregunta 13 modelo DEMRE invierno admisión 2024) Si \\(\\log_m p = 3\\), ¿cuál es el valor de \\(\\log_p (mp^2)\\) ?",
+    "originalQuestionNumber": "24",
+    "internalId": "q-1754591077052-0.7196282786284046",
+    "id": "q-ai-cat-1754591513092-2-5"
+  },
+  {
+    "correct": 3,
+    "explanation": "<ol><li>Aplicamos la propiedad del logaritmo de una potencia y una multiplicación: \n\\(\\\\log(a^n) = n \\\\log a\\)\n\\(\\\\log(xy) = \\\\log x + \\\\log y\\)</li><li>Transformamos \\(22.000\\) en \\(22 \\cdot 10^3\\). Así, la expresión se convierte en \\(\\\\log((22 \\cdot 10^3)^3)\\).</li><li>Usamos la propiedad de la potencia: \\(3 \\\\log(22 \\cdot 10^3)\\).</li><li>Aplicamos la propiedad de la multiplicación: \\(3(\\\\log 22 + \\\\log 10^3)\\).</li><li>Evaluamos \\(\\\\log 10^3 = 3\\) (asumiendo logaritmo en base 10).</li><li>Sustituimos el valor: \\(3(\\\\log 22 + 3)\\).</li><li>Distribuimos el \\(3\\): \\(3 \\\\log 22 + 9\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(\\log 22 + 9\\)"
+      },
+      {
+        "text": "\\(\\log 22 + 3\\)"
+      },
+      {
+        "text": "\\(3 \\log 22 - 9\\)"
+      },
+      {
+        "text": "\\(3 \\log 22 + 9\\)"
+      },
+      {
+        "text": "\\(3 \\log 22 + 1\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page_1.png",
+    "text": "log \\(22.000^3\\) =",
+    "originalQuestionNumber": "20",
+    "internalId": "q-1754591073874-0.4468882187100398",
+    "id": "q-ai-cat-1754591513092-3-0"
+  },
+  {
+    "correct": 4,
+    "explanation": "<ol><li>La expresión a simplificar es \\(\\\\log(10p^3)\\).</li><li>Usamos la propiedad del logaritmo de un producto: \\(\\\\log(AB) = \\\\log A + \\\\log B\\). Así, \\(\\\\log(10p^3) = \\\\log 10 + \\\\log p^3\\).</li><li>Usamos la propiedad del logaritmo de una potencia: \\(\\\\log(A^n) = n \\\\log A\\). Así, \\(\\\\log p^3 = 3 \\\\log p\\).</li><li>La expresión queda como \\(\\\\log 10 + 3 \\\\log p\\).</li><li>Asumiendo que es un logaritmo en base 10, \\(\\\\log 10 = 1\\).</li><li>Se nos da que \\(\\\\log p = q\\).</li><li>Sustituimos estos valores en la expresión: \\(1 + 3q\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(1 + q^3\\)"
+      },
+      {
+        "text": "\\(10q^3\\)"
+      },
+      {
+        "text": "\\(10 + 3q\\)"
+      },
+      {
+        "text": "\\(3q\\)"
+      },
+      {
+        "text": "\\(1 + 3q\\)"
+      }
+    ],
+    "sourceFileName": "quiz_page_1.png",
+    "text": "(Pregunta 12 modelo DEMRE admisión 2023) Si \\(\\log p = q\\), ¿cuál de las siguientes expresiones es igual a \\(\\log(10p^3)\\)?",
+    "originalQuestionNumber": "21",
+    "internalId": "q-1754591073874-0.5365824431987537",
+    "id": "q-ai-cat-1754591513092-3-1"
+  },
+  {
+    "correct": 0,
+    "explanation": "<ol><li>Calcular el valor de la fracción: <span class=\"math-inline\">\\(\\frac{3.600}{0,0003}\\)</span>.</li><li>Expresar los números en notación científica: <span class=\"math-inline\">\\(\\frac{3,6 \\times 10^3}{3 \\times 10^{-4}}\\)</span>.</li><li>Simplificar la expresión: <span class=\"math-inline\">\\(1,2 \\times 10^{3 - (-4)} = 1,2 \\times 10^7\\)</span>.</li><li>Sustituir este valor en la igualdad original: <span class=\"math-inline\">\\(p \\cdot 10^n = 1,2 \\times 10^7\\)</span>.</li><li>Dado que <span class=\"math-inline\">\\(p = 1,2\\)</span>, se tiene <span class=\"math-inline\">\\(1,2 \\cdot 10^n = 1,2 \\times 10^7\\)</span>.</li><li>Comparando los exponentes, se obtiene <span class=\"math-inline\">\\(n = 7\\)</span>.</li></ol>",
+    "options": [
+      {
+        "text": "7"
+      },
+      {
+        "text": "6"
+      },
+      {
+        "text": "0"
+      },
+      {
+        "text": "-1"
+      },
+      {
+        "text": "-2"
+      }
+    ],
+    "sourceFileName": "image.png",
+    "text": "10) (Pregunta 1 modelo DEMRE invierno admisión 2024) Considera la igualdad <span class=\"math-inline\">\\(p \\cdot 10^n = \\frac{3.600}{0,0003}\\)</span> ¿Cuál es el valor de <span class=\"math-inline\">\\(n\\)</span> si <span class=\"math-inline\">\\(p = 1,2\\)</span>?",
+    "originalQuestionNumber": "10",
+    "internalId": "q-1754591087532-0.955667389492474",
+    "id": "q-ai-cat-1754591513092-3-2"
+  },
+  {
+    "correct": 1,
+    "explanation": "<ol><li>La fórmula para el nivel de intensidad acústica en decibelios es \\(B_{dB} = 10 \\cdot \\log \\frac{I}{I_0}\\).</li><li>Se nos da que la intensidad mínima perceptible es \\(I_0 = 10^{-12} \\, \\frac{\\text{W}}{\\text{m}^2}\\).</li><li>La intensidad de la conversación es \\(I = 10^{-7} \\, \\frac{\\text{W}}{\\text{m}^2}\\).</li><li>Sustituimos estos valores en la fórmula: \\(B_{dB} = 10 \\cdot \\log \\left(\\frac{10^{-7}}{10^{-12}}\\right)\\).</li><li>Aplicamos la propiedad de los exponentes \\(\\frac{a^m}{a^n} = a^{m-n}\\) al cociente de las potencias de \\(10\\): \\(\\frac{10^{-7}}{10^{-12}} = 10^{-7 - (-12)} = 10^{-7 + 12} = 10^5\\).</li><li>La expresión se simplifica a \\(B_{dB} = 10 \\cdot \\log (10^5)\\).</li><li>Usando la propiedad de los logaritmos \\(\\log(10^y) = y\\), tenemos \\(\\log (10^5) = 5\\).</li><li>Finalmente, calculamos \\(B_{dB} = 10 \\cdot 5 = 50\\).</li></ol>",
+    "options": [
+      {
+        "text": "\\(10 \\cdot \\log \\frac{7}{12}\\)"
+      },
+      {
+        "text": "\\(50\\)"
+      },
+      {
+        "text": "\\(-50\\)"
+      },
+      {
+        "text": "\\(-10 \\cdot \\log \\frac{7}{12}\\)"
+      }
+    ],
+    "sourceFileName": "source_document.png",
+    "text": "El nivel de intensidad acústica medido en decibelios (\\(dB\\)) se puede calcular mediante la expresión \\(B_{dB} = 10 \\cdot \\log \\frac{I}{I_0}\\), en la que \\(I\\) es la intensidad acústica en la escala lineal medida en \\(\\frac{\\text{W}}{\\text{m}^2}\\) e \\(I_0\\) es la intensidad acústica más baja que puede percibir el oído humano cuyo valor es \\(10^{-12} \\, \\frac{\\text{W}}{\\text{m}^2}\\). Si la conversación entre dos personas tiene una intensidad acústica en la escala lineal de \\(10^{-7} \\, \\frac{\\text{W}}{\\text{m}^2}\\), ¿cuál es el nivel de intensidad acústica de esa conversación, en \\(dB\\)?",
+    "originalQuestionNumber": "25",
+    "internalId": "q-1754591077052-0.9727826279041977",
+    "id": "q-ai-cat-1754591513092-3-3"
+  },
+  {
+    "correct": 2,
+    "explanation": "<ol><li>A partir de la tabla, calculamos la altura \\(h\\) del prisma. Para la primera fila: \\(V = z^2 h \\Rightarrow 80 = 4^2 h \\Rightarrow 80 = 16h \\Rightarrow h = 5 \\, \\text{cm}\\). Para la segunda fila: \\(320 = 8^2 h \\Rightarrow 320 = 64h \\Rightarrow h = 5 \\, \\text{cm}\\). La altura es constante e igual a \\(5 \\, \\text{cm}\\).</li><li>Por lo tanto, la relación general entre el volumen \\(V\\) y la arista basal \\(z\\) es \\(V = 5z^2\\).</li><li>Evaluamos la opción A): El cociente \\(z^2:V = z^2/(5z^2) = 1/5\\). La opción dice que es \\(5 \\, \\text{cm}\\), lo cual es falso y tiene una unidad incorrecta.</li><li>Evaluamos la opción B): De \\(V = 5z^2\\), obtenemos \\(z^2 = V/5\\), lo que implica \\(z = \\sqrt{V/5} = \\frac{\\sqrt{V}}{\\sqrt{5}}\\). La opción presenta \\(\\frac{\\sqrt{V}}{5}\\), lo cual es falso.</li><li>Evaluamos la opción C): Tenemos \\(V = 5z^2\\). Aplicamos \\(\\log_z\\) a ambos lados: \\(\\log_z V = \\log_z (5z^2)\\).</li><li>Usando las propiedades de los logaritmos \\(\\log_b(xy) = \\log_b x + \\log_b y\\) y \\(\\log_b(x^k) = k \\log_b x\\), obtenemos \\(\\log_z V = \\log_z 5 + \\log_z (z^2) = \\log_z 5 + 2 \\log_z z\\).</li><li>Dado que \\(\\log_z z = 1\\), la expresión se simplifica a \\(\\log_z V = \\log_z 5 + 2\\).</li><li>Reordenando, obtenemos \\(\\log_z V - \\log_z 5 = 2\\). Esta afirmación es verdadera.</li><li>Evaluamos la opción D): Si \\(z\\) coincide con la altura, entonces \\(z = 5 \\, \\text{cm}\\). El volumen sería \\(V = 5^2 \\times 5 = 125 \\, \\text{cm}^3\\). La afirmación es \\(\\log_3 V = z\\), es decir, \\(\\log_3 125 = 5\\). Esto significa \\(3^5 = 125\\). Sin embargo, \\(3^5 = 243\\). Por lo tanto, esta afirmación es falsa.</li></ol>",
+    "options": [
+      {
+        "text": "El cociente \\(z^2:V\\) es igual a \\(5 \\, \\text{cm}\\)."
+      },
+      {
+        "text": "La medida de la arista \\(z\\) puede representarse como \\(\\frac{\\sqrt{V}}{5}\\)."
+      },
+      {
+        "text": "El valor de \\((\\log_z V - \\log_z 5)\\) es igual a \\(2\\)."
+      },
+      {
+        "text": "\\(\\log_3 V = z\\), cuando la medida de \\(z\\) de la arista coincida con la altura."
+      }
+    ],
+    "sourceFileName": "quiz_page.jpg",
+    "text": "(Pregunta 11 modelo DEMRE admisión 2023) Considera prismas de base cuadrada. En la siguiente tabla se presentan las medidas de las aristas basales y los volúmenes de algunos prismas, con igual altura. Para una arista de la cara basal de \\(4 \\, \\text{cm}\\), el volumen del prisma es de \\(80 \\, \\text{cm}^3\\). Para una arista de la cara basal de \\(8 \\, \\text{cm}\\), el volumen del prisma es de \\(320 \\, \\text{cm}^3\\). Si uno de estos prismas tiene un volumen de \\(V \\, \\text{cm}^3\\) y la arista de la cara basal es \\(z \\, \\text{cm}\\), ¿cuál de las siguientes afirmaciones es verdadera?",
+    "originalQuestionNumber": "15",
+    "internalId": "q-1754591090187-0.1280073357488174",
+    "id": "q-ai-cat-1754591513092-3-4"
+  }
+];
+        const categories = [
+  {
+    "id": "ai-cat-1754591513092-0",
+    "title": "Fundamentos y Propiedades de Logaritmos",
+    "description": "<p>Esta sección se centra en la definición de logaritmo y en la aplicación de sus propiedades fundamentales para simplificar expresiones y realizar cálculos. Es crucial dominar estas bases antes de abordar problemas más complejos.</p><strong>Definición de Logaritmo:</strong><ul><li>Un logaritmo es el exponente al que se debe elevar una base para obtener un número dado.</li><li>\\[\\log_b x = y \\iff b^y = x\\]</li></ul><strong>Propiedades Clave:</strong><ul><li><strong>Identidad:</strong> \\(\\log_b b = 1\\)</li><li><strong>Logaritmo de 1:</strong> \\(\\log_b 1 = 0\\)</li><li><strong>Producto:</strong> \\(\\log_b (MN) = \\log_b M + \\log_b N\\)</li><li><strong>Cociente:</strong> \\(\\log_b (M/N) = \\log_b M - \\log_b N\\)</li><li><strong>Potencia:</strong> \\(\\log_b (M^k) = k \\cdot \\log_b M\\)</li><li><strong>Cambio de Base:</strong> \\(\\log_a b = \\frac{\\log_c b}{\\log_c a}\\)</li></ul><p>Recuerda que la base del logaritmo debe ser un número positivo y distinto de 1, y el argumento (el número al que se aplica el logaritmo) debe ser positivo.</p>",
+    "summaryKey": "ai-cat-1754591513092-0",
+    "problem_ids": [
+      "q-ai-cat-1754591513092-0-0",
+      "q-ai-cat-1754591513092-0-1",
+      "q-ai-cat-1754591513092-0-2",
+      "q-ai-cat-1754591513092-0-3",
+      "q-ai-cat-1754591513092-0-4",
+      "q-ai-cat-1754591513092-0-5",
+      "q-ai-cat-1754591513092-0-6"
+    ]
+  },
+  {
+    "id": "ai-cat-1754591513092-1",
+    "title": "Ecuaciones Exponenciales y Logarítmicas Básicas",
+    "description": "<p>En esta sección, practicarás la resolución de ecuaciones donde la incógnita se encuentra en el exponente o dentro de un logaritmo. La clave es saber cómo convertir entre la forma exponencial y logarítmica, y aplicar las propiedades de los logaritmos.</p><strong>Principios de Resolución:</strong><ul><li><strong>Conversión:</strong> Las ecuaciones exponenciales \\(b^x = y\\) pueden resolverse usando logaritmos, \\(x = \\log_b y\\). De igual forma, \\(\\log_b x = y\\) se resuelve como \\(x = b^y\\).</li><li><strong>Bases Comunes:</strong> Intenta igualar las bases en ecuaciones exponenciales para poder igualar los exponentes.</li><li><strong>Propiedad Unívoca:</strong> Si \\(\\log_b f(x) = \\log_b g(x)\\), entonces \\(f(x) = g(x)\\), siempre y cuando \\(f(x)>0\\) y \\(g(x)>0\\).</li><li><strong>Dominio del Logaritmo:</strong> Recuerda que el argumento de un logaritmo siempre debe ser mayor que cero (\\(x > 0\\) para \\(\\log_b x\\)). Este es un paso crucial para validar tus soluciones.</li><li><strong>Inecuaciones Logarítmicas:</strong> Para \\(\\log_b x < \\log_b y\\): si \\(b > 1\\), entonces \\(x < y\\); si \\(0 < b < 1\\), entonces \\(x > y\\). Siempre considera el dominio de los logaritmos.</li></ul>",
+    "summaryKey": "ai-cat-1754591513092-1",
+    "problem_ids": [
+      "q-ai-cat-1754591513092-1-0",
+      "q-ai-cat-1754591513092-1-1",
+      "q-ai-cat-1754591513092-1-2",
+      "q-ai-cat-1754591513092-1-3",
+      "q-ai-cat-1754591513092-1-4",
+      "q-ai-cat-1754591513092-1-5",
+      "q-ai-cat-1754591513092-1-6"
+    ]
+  },
+  {
+    "id": "ai-cat-1754591513092-2",
+    "title": "Ecuaciones Exponenciales y Logarítmicas Avanzadas",
+    "description": "<p>Esta categoría presenta desafíos más complejos que requieren una combinación de propiedades logarítmicas, transformaciones algebraicas y, en ocasiones, la resolución de ecuaciones de segundo grado mediante sustitución. Presta atención a la manipulación de expresiones y a la identificación de patrones.</p><strong>Estrategias Avanzadas:</strong><ul><li><strong>Forma Cuadrática:</strong> Muchas ecuaciones exponenciales pueden transformarse en una ecuación cuadrática haciendo una sustitución como \\(y = b^x\\). La forma general es \\(a(b^x)^2 + c(b^x) + d = 0\\).</li><li><strong>Sistemas de Ecuaciones Logarítmicas:</strong> Algunas veces necesitarás resolver múltiples ecuaciones logarítmicas para encontrar el valor de variables o expresiones combinadas. Aplica las propiedades de forma consistente.</li><li><strong>Simplificación de Expresiones Complejas:</strong> Utiliza todas las propiedades de logaritmos y exponentes para reducir expresiones a su forma más simple antes de intentar resolver.</li><li><strong>Inversión de Propiedades:</strong> A veces, el cambio de base o la propiedad de potencias pueden usarse en sentido inverso para simplificar.</li></ul><p>Recuerda verificar las soluciones en el dominio original de la ecuación logarítmica para evitar raíces extrañas.</p>",
+    "summaryKey": "ai-cat-1754591513092-2",
+    "problem_ids": [
+      "q-ai-cat-1754591513092-2-0",
+      "q-ai-cat-1754591513092-2-1",
+      "q-ai-cat-1754591513092-2-2",
+      "q-ai-cat-1754591513092-2-3",
+      "q-ai-cat-1754591513092-2-4",
+      "q-ai-cat-1754591513092-2-5"
+    ]
+  },
+  {
+    "id": "ai-cat-1754591513092-3",
+    "title": "Modelos y Aplicaciones",
+    "description": "<p>Esta sección evalúa tu capacidad para aplicar los conceptos de logaritmos y exponenciales en situaciones prácticas y problemas contextualizados. Esto incluye desde el manejo de notación científica hasta el uso de fórmulas que incorporan funciones logarítmicas para describir fenómenos del mundo real.</p><strong>Conceptos Clave:</strong><ul><li><strong>Notación Científica:</strong> La expresión de números muy grandes o muy pequeños como un producto de un número entre 1 y 10 y una potencia de 10 (\\(a \\cdot 10^n\\)). Los logaritmos son fundamentales para trabajar con órdenes de magnitud.</li><li><strong>Fórmulas de Aplicación:</strong> Familiarízate con cómo se usan los logaritmos en campos como la acústica (decibelios), química (pH), sismología (escala de Richter), o finanzas.</li><li><strong>Análisis de Proporcionalidad:</strong> Algunos problemas pueden involucrar relaciones de proporcionalidad directa o inversa, o relaciones que crecen exponencialmente (por ejemplo, volumen respecto a la arista). La identificación de estas relaciones es clave para formular el modelo matemático.</li><li><strong>Interpretación de Datos:</strong> A menudo, se te pedirá que interpretes los resultados de tus cálculos en el contexto del problema original.</li></ul><p>La clave aquí es traducir el lenguaje del problema a una expresión matemática y aplicar tus conocimientos de logaritmos y exponenciales para encontrar la solución.</p>",
+    "summaryKey": "ai-cat-1754591513092-3",
+    "problem_ids": [
+      "q-ai-cat-1754591513092-3-0",
+      "q-ai-cat-1754591513092-3-1",
+      "q-ai-cat-1754591513092-3-2",
+      "q-ai-cat-1754591513092-3-3",
+      "q-ai-cat-1754591513092-3-4"
+    ]
+  }
+];
+
+        const problemsById = {};
+        allProblemsData.forEach(p => { problemsById[p.id] = p; });
+        
+        let currentQuizProblems = [];
+        let currentCategory = null;
+        let completedCategories = JSON.parse(localStorage.getItem('completedQuizCategories')) || {};
+        let currentProblemIndex = 0;
+        let score = 0;
+        
+        const categorySelectionScreen = document.getElementById('category-selection-screen');
+        const categoryListEl = document.getElementById('category-list');
+        const overallProgressContainer = document.getElementById('overall-progress-container');
+        const overallScoreEl = document.getElementById('overall-score');
+        const showFinalResultsBtn = document.getElementById('show-final-results-btn');
+        const quizWrapperEl = document.getElementById('quiz-wrapper');
+        const summaryContainerEl = document.getElementById('summary-container');
+        const summaryContinueBtn = document.getElementById('summary-continue-btn');
+        const quizContainerEl = document.getElementById('quiz-container');
+        const headerEl = document.getElementById('problem-header');
+        const questionEl = document.getElementById('question-container');
+        const graphEl = document.getElementById('graph-container');
+        const optionsEl = document.getElementById('options-container');
+        const feedbackEl = document.getElementById('feedback-container');
+        const nextButton = document.getElementById('next-button');
+        const progressBar = document.getElementById('progress-bar');
+        const scoreCounterEl = document.getElementById('score-counter');
+        const finalScreenEl = document.getElementById('final-screen');
+        const backToMenuBtn = document.getElementById('back-to-menu-btn');
+
+        function renderCategoryScreen() {
+            categoryListEl.innerHTML = '';
+            let totalCompleted = 0;
+            let totalPossibleScore = 0;
+            let totalUserScore = 0;
+
+            categories.forEach(cat => {
+                const li = document.createElement('li');
+                li.className = 'category-item';
+                li.dataset.categoryId = cat.id;
+                
+                const catProgress = completedCategories[cat.id];
+                let progressHTML = '';
+                if(catProgress) {
+                    li.classList.add('completed');
+                    if (catProgress.total > 0) {
+                        progressHTML = `<div class="progress-info">Completado: ${catProgress.score}/${catProgress.total}</div>`;
+                    }
+                    totalCompleted++;
+                    totalUserScore += catProgress.score;
+                    totalPossibleScore += cat.problem_ids.length;
+                }
+
+                li.innerHTML = `<h3>${cat.title}</h3><p>${cat.description.replace(/<[^>]*>?/gm, '').substring(0, 100)}...</p>${progressHTML}`;
+                li.onclick = () => {
+                    if (!li.classList.contains('completed')) {
+                        startCategory(cat.id);
+                    }
+                };
+                categoryListEl.appendChild(li);
+            });
+
+            if (Object.keys(completedCategories).length > 0) {
+                overallProgressContainer.classList.remove('hidden');
+                overallScoreEl.textContent = `Puntaje total: ${totalUserScore} de ${totalPossibleScore} correctas. Secciones completadas: ${totalCompleted} de ${categories.length}.`;
+            } else {
+                 overallProgressContainer.classList.add('hidden');
+            }
+
+            if (totalCompleted === categories.length && categories.length > 0) {
+                showFinalResultsBtn.classList.remove('hidden');
+            } else {
+                showFinalResultsBtn.classList.add('hidden');
+            }
+
+            quizWrapperEl.classList.add('hidden');
+            categorySelectionScreen.classList.remove('hidden');
+        }
+
+        function startCategory(categoryId) {
+            currentCategory = categories.find(c => c.id === categoryId);
+            if (!currentCategory) return;
+            
+            categorySelectionScreen.classList.add('hidden');
+            quizWrapperEl.classList.remove('hidden');
+
+            currentQuizProblems = currentCategory.problem_ids.map(id => problemsById[id]);
+            currentProblemIndex = 0;
+            score = 0;
+            
+            showSummary(currentCategory.id);
+        }
+
+        function showSummary(summaryKey) {
+            const summary = summaries[summaryKey];
+            if (!summary) {
+                 summaryContinueBtn.onclick(); return;
+            }
+            
+            const summaryTitleEl = document.getElementById('summary-title');
+            const keyConceptsEl = document.getElementById('summary-key-concepts');
+            const tipsListEl = document.getElementById('summary-tips-list');
+    
+            summaryTitleEl.textContent = `Preparación para: ${summary.title}`;
+            keyConceptsEl.innerHTML = summary.key_concepts_html;
+            
+            tipsListEl.innerHTML = '';
+            summary.tips.forEach(tip => {
+                const li = document.createElement('li');
+                li.textContent = tip;
+                tipsListEl.appendChild(li);
+            });
+            
+            renderMath();
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.add('hidden');
+            summaryContainerEl.classList.remove('hidden');
+        }
+
+        summaryContinueBtn.onclick = () => {
+            summaryContainerEl.classList.add('hidden');
+            if (currentQuizProblems && currentQuizProblems.length > 0) {
+                quizContainerEl.classList.remove('hidden');
+                renderProblem(currentProblemIndex);
+            } else {
+                endOfCategory();
+            }
+        };
+        
+        function renderProblem(index) {
+            optionsEl.innerHTML = '';
+            feedbackEl.style.display = 'none';
+            nextButton.classList.remove('visible');
+            graphEl.innerHTML = '';
+            optionsEl.className = '';
+
+            const problem = currentQuizProblems[index];
+            if (!problem) {
+                console.error("Could not find problem for index:", index, "in category:", currentCategory.title);
+                questionEl.innerHTML = "Error: No se pudo cargar la pregunta. Verifique que los datos sean correctos.";
+                return;
+            }
+
+            headerEl.textContent = `Pregunta ${index + 1} de ${currentQuizProblems.length}`;
+            questionEl.innerHTML = problem.text;
+            progressBar.style.width = `${((index) / currentQuizProblems.length) * 100}%`;
+            scoreCounterEl.textContent = `✅ Puntos: ${score}`;
+            
+            if (problem.diagram && problem.diagram.code) {
+                graphEl.style.display = 'block';
+                graphEl.innerHTML = problem.diagram.code;
+            } else {
+                graphEl.style.display = 'none';
+            }
+            
+            const optionsHaveDiagrams = problem.options.some(opt => opt.diagram && opt.diagram.code);
+
+            if (optionsHaveDiagrams) {
+                 optionsEl.className = 'options-grid-with-graphs';
+                 problem.options.forEach((opt, i) => createOptionBlock(opt, i));
+            } else {
+                 problem.options.forEach((opt, i) => createOptionButton(opt, i));
+            }
+            renderMath();
+        }
+        
+        function createOptionButton(option, index) {
+            const button = document.createElement('button');
+            button.className = 'option-button';
+            button.dataset.index = index;
+            button.innerHTML = `<span class="label">${String.fromCharCode(65 + index)})</span> <span class="value">${option.text || ''}</span>`;
+            button.onclick = handleOptionClick;
+            optionsEl.appendChild(button);
+        }
+        
+        function createOptionBlock(option, index) {
+            const optionBlock = document.createElement('div');
+            optionBlock.className = 'option-block-graph';
+            optionBlock.dataset.index = index;
+            optionBlock.onclick = handleOptionClick;
+            let diagramHTML = option.diagram ? `<div class="option-graph-canvas-container">${option.diagram.code}</div>` : '';
+            optionBlock.innerHTML = `<div class="label">${String.fromCharCode(65 + index)}) ${option.text || ''}</div> ${diagramHTML}`;
+            optionsEl.appendChild(optionBlock);
+        }
+
+        function handleOptionClick(event) {
+            const problem = currentQuizProblems[currentProblemIndex];
+            const selectedIndex = parseInt(event.currentTarget.dataset.index, 10);
+            const correctIndex = problem.correct;
+            
+            const correctButton = document.querySelector(`[data-index="${correctIndex}"]`);
+            if (correctButton) correctButton.classList.add('correct');
+            
+            let isAnswerCorrect = false;
+            const selectedButton = event.currentTarget;
+            if (selectedIndex === correctIndex) {
+                score++;
+                isAnswerCorrect = true;
+            } else {
+                selectedButton.classList.add('incorrect');
+            }
+            
+            scoreCounterEl.textContent = `✅ Puntos: ${score}`;
+            document.querySelectorAll('.option-button, .option-block-graph').forEach(btn => { btn.classList.add('disabled'); btn.onclick = null; });
+            progressBar.style.width = `${((currentProblemIndex + 1) / currentQuizProblems.length) * 100}%`;
+            
+            feedbackEl.className = isAnswerCorrect ? 'feedback-container correct' : 'feedback-container incorrect';
+            const feedbackTitle = isAnswerCorrect ? `<div id="feedback-title">${icons.check} Correcto</div>` : `<div id="feedback-title">${icons.x} Incorrecto</div>`;
+            feedbackEl.innerHTML = `${feedbackTitle}${problem.explanation}`;
+            
+            renderMath();
+            feedbackEl.style.display = 'block';
+            if (currentProblemIndex < currentQuizProblems.length - 1) { nextButton.textContent = 'Siguiente →'; } 
+            else { nextButton.textContent = 'Finalizar Sección'; }
+            nextButton.classList.add('visible');
+        }
+
+        nextButton.onclick = () => {
+            currentProblemIndex++;
+            if (currentProblemIndex < currentQuizProblems.length) {
+                renderProblem(currentProblemIndex);
+            } else {
+                endOfCategory();
+            }
+        };
+        
+        function endOfCategory() {
+            completedCategories[currentCategory.id] = {
+                score: score,
+                total: currentQuizProblems.length
+            };
+            localStorage.setItem('completedQuizCategories', JSON.stringify(completedCategories));
+            
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.remove('hidden');
+
+            const percentage = currentQuizProblems.length > 0 ? Math.round((score / currentQuizProblems.length) * 100) : 100;
+            document.getElementById('final-title').textContent = `Sección Completada: ${currentCategory.title}`;
+            document.getElementById('final-message').textContent = currentQuizProblems.length > 0 ? `¡Gran trabajo! Has completado esta sección.` : `¡Concepto explorado! Ahora puedes continuar con la siguiente sección.`;
+            document.getElementById('final-score').textContent = currentQuizProblems.length > 0 ? `${score} / ${currentQuizProblems.length}` : '✔';
+            const finalPercentageEl = document.getElementById('final-percentage');
+            if (currentQuizProblems.length > 0) {
+                finalPercentageEl.textContent = `(${percentage}%)`;
+                finalPercentageEl.style.color = percentage >= 60 ? 'var(--success-color)' : 'var(--danger-color)';
+            } else {
+                finalPercentageEl.textContent = '';
+            }
+            backToMenuBtn.textContent = 'Volver al Menú';
+            backToMenuBtn.onclick = () => {
+                finalScreenEl.classList.add('hidden');
+                renderCategoryScreen();
+            };
+        }
+        
+        showFinalResultsBtn.onclick = () => {
+            categorySelectionScreen.classList.add('hidden');
+            quizWrapperEl.classList.remove('hidden');
+
+            summaryContainerEl.classList.add('hidden');
+            quizContainerEl.classList.add('hidden');
+            finalScreenEl.classList.remove('hidden');
+
+            let totalScore = 0;
+            let totalProblems = 0;
+            Object.values(completedCategories).forEach(cat => {
+                totalScore += cat.score;
+                if (cat.total > 0) {
+                    totalProblems += cat.total;
+                }
+            });
+
+            const percentage = totalProblems > 0 ? Math.round((totalScore / totalProblems) * 100) : 0;
+            document.getElementById('final-title').textContent = '¡Resumen Final del Desafío!';
+            document.getElementById('final-message').textContent = '¡Felicidades! Has completado todos los temas. Este es tu rendimiento general.';
+            document.getElementById('final-score').textContent = `${totalScore} / ${totalProblems}`;
+            const finalPercentageEl = document.getElementById('final-percentage');
+            finalPercentageEl.textContent = `(${percentage}%)`;
+            finalPercentageEl.style.color = percentage >= 60 ? 'var(--success-color)' : 'var(--danger-color)';
+            
+            backToMenuBtn.textContent = 'Reiniciar Desafío';
+            backToMenuBtn.onclick = () => {
+                localStorage.removeItem('completedQuizCategories');
+                window.location.reload();
+            };
+        };
+        
+        renderCategoryScreen();
+        renderMath();
+    });
+    </script>
+</body>
+</html>
+  
